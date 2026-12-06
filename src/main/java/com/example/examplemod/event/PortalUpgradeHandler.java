@@ -201,9 +201,7 @@ public class PortalUpgradeHandler {
             }
         }
 
-                private void buildLavaBox(ServerLevel level, BlockPos center) {
-            // int y = center.getY();  <-- УДАЛИТЕ ЭТУ СТРОКУ
-            
+        private void buildLavaBox(ServerLevel level, BlockPos center) {
             for (int x = -5; x <= 5; x++) {
                 for (int z = -5; z <= 5; z++) {
                     
@@ -229,7 +227,9 @@ public class PortalUpgradeHandler {
                     }
 
                     if (isPerimeter) {
-                        level.setBlock(center.offset(x, 0, z), ModBlocks.END_PORTAL_FRAME_10X10.get().defaultBlockState().setValue(EndPortalFrame10x10.FACING, Direction.NORTH), 3);
+                        // ВЫЧИСЛЯЕМ НАПРАВЛЕНИЕ К ЦЕНТРУ
+                        Direction inwardFacing = getInwardFacing(x, z);
+                        level.setBlock(center.offset(x, 0, z), ModBlocks.END_PORTAL_FRAME_10X10.get().defaultBlockState().setValue(EndPortalFrame10x10.FACING, inwardFacing), 3);
                     } else {
                         level.setBlock(center.offset(x, 0, z), Blocks.AIR.defaultBlockState(), 3);
                     }
@@ -237,6 +237,21 @@ public class PortalUpgradeHandler {
                     level.setBlock(center.offset(x, 1, z), Blocks.AIR.defaultBlockState(), 3);
                     level.setBlock(center.offset(x, 2, z), Blocks.AIR.defaultBlockState(), 3);
                 }
+            }
+        }
+
+        // Вспомогательный метод для вычисления направления внутрь
+        private static Direction getInwardFacing(int x, int z) {
+            if (Math.abs(x) > Math.abs(z)) {
+                // Блок находится слева или справа
+                return x > 0 ? Direction.WEST : Direction.EAST;
+            } else if (Math.abs(z) > Math.abs(x)) {
+                // Блок находится спереди или сзади
+                return z > 0 ? Direction.NORTH : Direction.SOUTH;
+            } else {
+                // Угловые блоки (где |x| == |z| == 5). 
+                // Для углов выбираем ось X (глаз будет смотреть вбок, но это лучше, чем в стену)
+                return x > 0 ? Direction.WEST : Direction.EAST;
             }
         }
 
