@@ -1,0 +1,34 @@
+{
+  "textures": {
+    "particle": "minecraft:block/end_portal_frame_side",
+    "bottom": "minecraft:block/end_portal_frame_side",
+    "top": "minecraft:block/end_portal_frame_top",
+    "side": "minecraft:block/end_portal_frame_side",
+    "eye": "minecraft:block/end_portal_frame_eye"
+  },
+  "elements": [
+    {
+      "from": [0, 0, 0],
+      "to": [16, 13, 16],
+      "faces": {
+        "down":  { "texture": "#bottom" },
+        "up":    { "texture": "#top" },
+        "north": { "texture": "#side" },
+        "south": { "texture": "#side" },
+        "west":  { "texture": "#side" },
+        "east":  { "texture": "#side" }
+      }
+    },
+    {
+      "from": [4, 13, 4],
+      "to": [12, 16, 12],
+      "faces": {
+        "up":    { "uv": [4, 4, 12, 12], "texture": "#eye", "tintindex": 0 },
+        "north": { "uv": [4, 0, 12, 3], "texture": "#eye", "tintindex": 0 },
+        "south": { "uv": [4, 0, 12, 3], "texture": "#eye", "tintindex": 0 },
+        "west":  { "uv": [4, 0, 12, 3], "texture": "#eye", "tintindex": 0 },
+        "east":  { "uv": [4, 0, 12, 3], "texture": "#eye", "tintindex": 0 }
+      }
+    }
+  ]
+}

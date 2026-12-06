@@ -1,0 +1,20 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="MIT"
+[[mods]]
+modId="examplemod"
+version="1.0.0"
+displayName="40 Ender Eyes"
+description="Adds 40 custom ender eyes and a 10x10 end portal."
+[[dependencies.examplemod]]
+    modId="neoforge"
+    type="required"
+    versionRange="[21.1.0,)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.examplemod]]
+    modId="cpapireforged"
+    type="required"
+    versionRange="[1.2.2,)"
+    ordering="NONE"
+    side="BOTH"

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "facing=north,has_eye=false": { "model": "minecraft:block/end_portal_frame" },
+    "facing=south,has_eye=false": { "model": "minecraft:block/end_portal_frame", "y": 180 },
+    "facing=east,has_eye=false": { "model": "minecraft:block/end_portal_frame", "y": 90 },
+    "facing=west,has_eye=false": { "model": "minecraft:block/end_portal_frame", "y": 270 },
+
+    "facing=north,has_eye=true": { "model": "examplemod:block/end_portal_frame_10x10_filled" },
+    "facing=south,has_eye=true": { "model": "examplemod:block/end_portal_frame_10x10_filled", "y": 180 },
+    "facing=east,has_eye=true": { "model": "examplemod:block/end_portal_frame_10x10_filled", "y": 90 },
+    "facing=west,has_eye=true": { "model": "examplemod:block/end_portal_frame_10x10_filled", "y": 270 }
+  }
+}
